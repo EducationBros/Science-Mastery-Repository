@@ -44,7 +44,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
       {/* Swiss Editorial Hero Grid */}
-      <section className="bg-[#FFFFFF] dark:bg-[#292F2B] border border-[#D5D2C8] dark:border-[#444A44] rounded-[3px] grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <section className="bg-[#FFFFFF]/92 dark:bg-[#252B28]/90 backdrop-blur-[6px] border border-[#D5D2C8] dark:border-[#444A44] rounded-[3px] grid grid-cols-1 lg:grid-cols-12 items-stretch">
         <div className="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-6 lg:border-r border-b lg:border-b-0 border-[#D5D2C8] dark:border-[#444A44]">
           <div className="space-y-3">
             <div className="text-xs font-mono text-[#77796C] dark:text-[#B6B9AF]">
@@ -79,13 +79,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               onClick={onOpenExamTrends}
               className="px-3 py-2.5 text-xs sm:text-sm font-medium text-[#22231F] dark:text-[#F0EFE8] hover:text-[#B43A32] dark:hover:text-[#E18B79] underline underline-offset-4 whitespace-nowrap cursor-pointer"
             >
-              2027 Blueprint & PYQ Trends
+              10-Year Analysis & Sample Papers
             </button>
           </div>
         </div>
 
         {/* Competency Weightage Column */}
-        <div className="lg:col-span-4 bg-[#F7F6F1] dark:bg-[#323934] p-6 flex flex-col justify-between space-y-5">
+        <div className="lg:col-span-4 bg-[#F7F6F1]/85 dark:bg-[#2E3531]/85 p-6 flex flex-col justify-between space-y-5">
           <div className="text-xs font-semibold text-[#22231F] dark:text-[#F0EFE8] border-b border-[#D5D2C8] dark:border-[#444A44] pb-2.5">
             2027 CBSE Question Paper Design
           </div>
@@ -114,7 +114,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       </section>
 
       {/* 4-Column KPI Grid */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 border border-[#D5D2C8] dark:border-[#444A44] rounded-[3px] bg-[#FFFFFF] dark:bg-[#292F2B] divide-y lg:divide-y-0 lg:divide-x divide-[#D5D2C8] dark:divide-[#444A44]">
+      <section className="grid grid-cols-2 lg:grid-cols-4 border border-[#D5D2C8] dark:border-[#444A44] rounded-[3px] bg-[#FFFFFF]/92 dark:bg-[#252B28]/90 backdrop-blur-[6px] divide-y lg:divide-y-0 lg:divide-x divide-[#D5D2C8] dark:divide-[#444A44]">
         <div className="p-5 space-y-1.5">
           <div className="text-xs text-[#77796C] dark:text-[#B6B9AF]">Chapters Mastered</div>
           <div className="text-2xl font-display font-bold font-mono tabular-nums text-[#22231F] dark:text-[#F0EFE8]">
@@ -175,7 +175,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
       {/* Unit Marks Distribution & Syllabus Eligibility Rules */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 bg-[#FFFFFF] dark:bg-[#292F2B] border border-[#D5D2C8] dark:border-[#444A44] rounded-[3px] p-6 space-y-4">
+        <div className="lg:col-span-7 bg-[#FFFFFF]/92 dark:bg-[#252B28]/90 backdrop-blur-[6px] border border-[#D5D2C8] dark:border-[#444A44] rounded-[3px] p-6 space-y-4">
           <div className="flex items-center justify-between border-b border-[#D5D2C8] dark:border-[#444A44] pb-3">
             <h2 className="text-lg font-display font-semibold text-[#22231F] dark:text-[#F0EFE8]">
               Unit-Wise Marks Distribution (Theory: 80)
@@ -218,7 +218,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </div>
 
-        <div className="lg:col-span-5 bg-[#FFFFFF] dark:bg-[#292F2B] border border-[#D5D2C8] dark:border-[#444A44] rounded-[3px] p-6 space-y-4">
+        <div className="lg:col-span-5 bg-[#FFFFFF]/92 dark:bg-[#252B28]/90 backdrop-blur-[6px] border border-[#D5D2C8] dark:border-[#444A44] rounded-[3px] p-6 space-y-4">
           <div className="flex items-center justify-between border-b border-[#D5D2C8] dark:border-[#444A44] pb-3">
             <h2 className="text-lg font-display font-semibold text-[#22231F] dark:text-[#F0EFE8]">
               2026–27 Syllabus Eligibility Rules
@@ -248,7 +248,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
       {/* Complete 13-Chapter Directory */}
       <section id="chapters-directory" className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#D5D2C8] dark:border-[#444A44] pb-4">
+        <div className="bg-[#FFFFFF]/88 dark:bg-[#252B28]/86 backdrop-blur-[6px] border border-[#D5D2C8] dark:border-[#444A44] rounded-[3px] p-5 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl font-display font-bold text-[#22231F] dark:text-[#F0EFE8]">
               Curriculum Index — 13 Prescribed Chapters
@@ -288,7 +288,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 key={ch.number}
                 type="button"
                 onClick={() => onSelectChapter(ch.number)}
-                className={`text-left bg-[#FFFFFF] dark:bg-[#292F2B] border border-[#D5D2C8] dark:border-[#444A44] ${getSubjectTopRuleClass(
+                className={`text-left bg-[#FFFFFF]/92 dark:bg-[#252B28]/90 backdrop-blur-[6px] border border-[#D5D2C8] dark:border-[#444A44] ${getSubjectTopRuleClass(
                   ch.subjectArea
                 )} rounded-[3px] p-5 hover:border-[#22231F] dark:hover:border-[#F0EFE8] transition-colors flex flex-col justify-between gap-4 group cursor-pointer`}
               >

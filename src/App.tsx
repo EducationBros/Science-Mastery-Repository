@@ -44,9 +44,16 @@ const createInitialProgressMap = (): Record<number, ChapterProgress> => {
   return map;
 };
 
+const LIGHT_WALLPAPER_URL = '/src/assets/images/science_wallpaper_light_1796318737062.jpg';
+const DARK_WALLPAPER_URL = '/src/assets/images/science_wallpaper_dark_1796318737831.jpg';
+
 export default function App() {
   const [route, setRoute] = useState<ActiveRoute>({ view: 'dashboard' });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [wallpaperFailed, setWallpaperFailed] = useState<Record<ThemeMode, boolean>>({
+    light: false,
+    dark: false,
+  });
 
   const [theme, setTheme] = useState<ThemeMode>(() => {
     try {
@@ -132,10 +139,37 @@ export default function App() {
   const activeChapter =
     route.view === 'chapter' ? getChapterByNumber(route.chapterNumber) : undefined;
 
+  const activeWallpaperUrl = theme === 'light' ? LIGHT_WALLPAPER_URL : DARK_WALLPAPER_URL;
+  const activeWallpaperFailed = wallpaperFailed[theme];
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#F1F0E9] dark:bg-[#202522] text-[#22231F] dark:text-[#F0EFE8] transition-colors">
+    <div className="min-h-screen flex flex-col relative text-[#22231F] dark:text-[#F0EFE8] transition-colors">
+      {/* Fixed Multi-Colored Scientific Wallpaper Backdrop */}
+      <div
+        aria-hidden="true"
+        className={`fixed inset-0 z-0 pointer-events-none overflow-hidden ${
+          theme === 'light' ? 'science-mesh-light' : 'science-mesh-dark'
+        }`}
+      >
+        {!activeWallpaperFailed && (
+          <img
+            src={activeWallpaperUrl}
+            alt="Multi-colored scientific illustration wallpaper featuring prism light spectrum, DNA double helix, molecular rings, and botanical structures"
+            referrerPolicy="no-referrer"
+            onError={() =>
+              setWallpaperFailed((prev) => ({
+                ...prev,
+                [theme]: true,
+              }))
+            }
+            className="w-full h-full object-cover object-center opacity-95 dark:opacity-90 transition-opacity duration-300"
+          />
+        )}
+        <div className="absolute inset-0 bg-[#F1F0E9]/28 dark:bg-[#141A17]/32" />
+      </div>
+
       {/* Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-30 bg-[#FFFFFF] dark:bg-[#292F2B] border-b border-[#D5D2C8] dark:border-[#444A44]">
+      <header className="sticky top-0 z-30 bg-[#FFFFFF]/90 dark:bg-[#222825]/88 backdrop-blur-md border-b border-[#D5D2C8] dark:border-[#444A44]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
@@ -255,7 +289,7 @@ export default function App() {
       </header>
 
       {/* Editorial Utility Sub-Bar (outside header, provides theme switch on every view) */}
-      <div className="border-b border-[#D5D2C8] dark:border-[#444A44] bg-[#F7F6F1] dark:bg-[#292F2B]/60">
+      <div className="relative z-20 border-b border-[#D5D2C8] dark:border-[#444A44] bg-[#F7F6F1]/85 dark:bg-[#292F2B]/82 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-4 text-xs text-[#77796C] dark:text-[#B6B9AF]">
           <div className="font-mono tabular-nums truncate">
             NCERT Class X Science · CBSE 2026–27 Examination System · 80 Marks Theory / 20 Internal
@@ -282,7 +316,7 @@ export default function App() {
       </div>
 
       {/* Main Content */}
-      <main className="flex-1">
+      <main className="relative z-10 flex-1">
         {route.view === 'dashboard' && (
           <DashboardView
             chapters={ALL_CHAPTERS}
@@ -337,7 +371,7 @@ export default function App() {
       </main>
 
       {/* Quiet Swiss Editorial Footer */}
-      <footer className="bg-[#FFFFFF] dark:bg-[#292F2B] border-t border-[#D5D2C8] dark:border-[#444A44] mt-14">
+      <footer className="relative z-10 bg-[#FFFFFF]/90 dark:bg-[#222825]/88 backdrop-blur-md border-t border-[#D5D2C8] dark:border-[#444A44] mt-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#77796C] dark:text-[#B6B9AF]">
           <div>
             CBSE Class 10 Science (086) · 2026–27 Board Examination Preparation · Aligned with NCERT Class X Science & Lab Manual
